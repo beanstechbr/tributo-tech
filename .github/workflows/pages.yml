@@ -1,0 +1,45 @@
+name: Deploy tributo.tech to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Espelhar o site publicado (build completo, 414 páginas)
+        run: |
+          mkdir -p dist
+          cd dist
+          wget -q -r -np -nH --cut-dirs=0 -R "index.html?*" \
+            --accept-regex "pwrxc7n2\.qwenwork\.page" \
+            https://pwrxc7n2.qwenwork.page/ || true
+          curl -sf https://pwrxc7n2.qwenwork.page/ -o index.html
+          test -f calculadoras/split-saude.html
+          test -f setores/saude.html
+          echo "páginas: $(find . -name '*.html' | wc -l)"
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,22 @@
+[package]
+name = "tributo-core"
+version = "0.1.0"
+edition = "2021"
+description = "Motor único de cálculo da Reforma Tributária (IBS/CBS/IS) — fonte de verdade para WASM (site) e nativo (Tauri 2)"
+license = "MIT"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+wasm-bindgen = { version = "0.2", optional = true }
+
+[features]
+default = []
+wasm = ["wasm-bindgen"]
+
+[profile.release]
+opt-level = "s"
+lto = true
