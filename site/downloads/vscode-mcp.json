@@ -1,0 +1,9 @@
+{
+  "servers": {
+    "hub-rtc": {
+      "type": "stdio",
+      "command": "node",
+      "args": ["/CAMINHO/ABSOLUTO/PARA/mcp-server-rtc.mjs"]
+    }
+  }
+}

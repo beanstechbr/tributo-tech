@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "hub-rtc": {
+      "command": "node",
+      "args": ["/CAMINHO/ABSOLUTO/PARA/mcp-server-rtc.mjs"],
+      "env": {}
+    }
+  }
+}
