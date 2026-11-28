@@ -43,10 +43,9 @@ Parabéns, novamente, pelo trabalho e pela coragem institucional de abrir. O Bra
 
 Respeitosamente,
 
-**[Matheus Feijão]**
-tributo.tech · suíte beans.tax
+**Equipe tributo.tech**
+suíte beans.tax
 [e-mail de contato] · [telefone]
-Revisão técnico-jurídica e contábil: Milton (Advogado e Contador)
 
 ---
 
