@@ -2,6 +2,8 @@
 
 Hub gratuito da **Reforma Tributária do Consumo** brasileira (EC 132/2023 · LC 214/2025), parte da suíte do contador [beans.tax](https://beans.tax).
 
+**Trilíngue:** Português · English · 中文 (seletor no topo de todas as páginas).
+
 **No ar:** https://pwrxc7n2.qwenwork.page/ · **GitHub Pages:** https://beanstechbr.github.io/tributo-tech/ (via CI)
 
 ## O que tem
@@ -22,11 +24,18 @@ Hub gratuito da **Reforma Tributária do Consumo** brasileira (EC 132/2023 · LC
 | E-book | Guia completo (~100 páginas) em HTML e PDF |
 | core-rs | Motor Rust único: WASM (site) + Tauri 2 (desktop/iOS/Android), com testes |
 
+## i18n
+
+Interface, calculadoras (19 motores + 21 presets), botões e FAQs traduzidos PT/EN/ZH via
+`site/js/i18n.js` (dicionários + seletor com persistência em localStorage).
+Conteúdo jurídico profundo permanece em português (fonte oficial), com nota traduzida.
+
 ## Estrutura
 
 ```
 ├── site/                  ← fontes versionadas (css, js, hub, downloads)
 ├── core-rs/               ← crate Rust tributo-core + scaffold Tauri 2
+├── docs/                  ← minuta de e-mail institucional à Receita Federal
 ├── .github/workflows/     ← CI: espelha o site publicado → GitHub Pages
 └── (zip de release)       ← build completo: 414 páginas + e-book PDF
 ```
@@ -59,7 +68,5 @@ Conteúdo educacional de própria autoria — **não é aconselhamento jurídico
 Calculadoras orientativas; alíquotas de referência (26,5–28%) são estimativas.
 Jurimetria: taxa de provimento no corpus do STJ (dominado por recursos da Fazenda)
 **não** é probabilidade de vitória do contribuinte — leia a nota metodológica.
-
-**Revisão:** Matheus Feijão · Milton (Advogado e Contador)
 
 Licença MIT © 2026 beans.tech.br
